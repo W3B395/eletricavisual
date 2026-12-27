@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4EdjxH25UPjeSXIx8xzCZjxZPIm9ywXgz3DuLXnuQWE='; style-src https://fonts.googleapis.com 'sha256-4IoAl+t91ZJf4xP1mLYOZX6hPRGvjqw5GDdiMjaS4Vs='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dwg1rtGn00fL3nn+BnMw7Jmk1LEjbnvEm7pvRxAPL24='; style-src https://fonts.googleapis.com 'sha256-21TiWk6Nc6soJ7OrqBVA9thmv9fHjTrLHhjIZGur0Zc='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elétrica Visual</title>
@@ -42,7 +42,7 @@ h1{font-size:clamp(34px,9.4vw,40px);font-stretch:112%;font-weight:660;letter-spa
 
 .clientes{padding:26px 0 6px;text-align:center;color:var(--cinza);font-size:15px}
 .trilho{overflow:hidden;margin-top:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.esteira{display:flex;align-items:center;width:max-content;animation:passar 40s linear infinite}
+.esteira{display:flex;align-items:center;width:max-content;animation:passar 48s linear infinite}
 .esteira img{display:block;height:auto;margin-right:44px;zoom:.6}
 .trilho:hover .esteira{animation-play-state:paused}
 @keyframes passar{to{transform:translateX(-50%)}}
@@ -110,7 +110,7 @@ footer a{display:inline-block;padding:12px 0;text-decoration:underline;text-unde
 {
 /* ===== EDITE AQUI ===== */
 const MENSAGEM = 'Olá! Vim pelo site da Elétrica Visual e quero um orçamento de vídeo para minha marca.';
-const CLIENTES = [['palmas-luz','Palmas Luz'],['margirius','MarGirius'],['em-eletrica','EM Elétrica'],['dna-mafra','DNA Mafra'],['ddpai','DDPAI'],['rossi','Rossi']];
+const CLIENTES = [['palmas-luz','Palmas Luz'],['margirius','MarGirius'],['bluetti','Bluetti'],['em-eletrica','EM Elétrica'],['dna-mafra','DNA Mafra'],['ddpai','DDPAI'],['rossi','Rossi']];
 const CARDS = {
   serie: [
     {titulo:'MarGirius na Prática', texto:'Manuais técnicos explicados em vídeo', acao:'Assistir à série', foto:'p-minicontrolador',
