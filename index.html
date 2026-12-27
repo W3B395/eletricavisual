@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elétrica Visual</title>
+<meta name="description" content="Diagramas visuais para marcas do setor elétrico, séries e produtos parceiros.">
+<link rel="canonical" href="https://eletricavisual.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eletricavisual.com/">
+<meta property="og:title" content="Elétrica Visual">
+<meta property="og:description" content="Sua marca explicada em diagramas visuais.">
+<meta property="og:image" content="https://eletricavisual.com/img/previa.jpg">
+<meta name="theme-color" content="#001f4e">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--marinho:#001f4e;--amarelo:#fac000;--tinta:#0a1a33;--cinza:#4c5a70;--fundo:#f1f4f8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.45 Archivo,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #0b62d6;outline-offset:3px}
+.c{max-width:1040px;margin:auto;padding-inline:20px}
+
+.topo{background:var(--marinho);color:#fff;padding-block:18px 36px}
+.topo :focus-visible{outline-color:#fff}
+.marca{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:650;font-stretch:110%}
+.marca img{width:60px;height:60px}
+.abre{display:grid;gap:30px;margin-top:32px}
+h1{font-size:clamp(34px,9.4vw,40px);font-stretch:112%;font-weight:660;letter-spacing:-.022em;line-height:1.07;margin:0;max-width:15ch}
+.abre p{margin:14px 0 0;font-size:17px;color:#c9d6ea;max-width:36ch}
+.botao{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;margin-top:24px;border-radius:10px;background:var(--amarelo);color:var(--marinho);font-size:17px;font-weight:650;transition:background .15s}
+.botao:hover{background:#ffd23f}
+.video{position:relative;width:100%;max-width:440px;margin:auto}
+.video video{display:block;width:100%;aspect-ratio:9/10;object-fit:cover;border-radius:14px;background:#14509f}
+.video button{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border:0;border-radius:50%;background:#001f4eb3;cursor:pointer;padding:14px}
+.video svg{display:block;width:16px;height:16px;fill:#fff}
+
+.clientes{padding:26px 0 6px;text-align:center;color:var(--cinza);font-size:15px}
+.trilho{overflow:hidden;margin-top:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.esteira{display:flex;align-items:center;width:max-content;animation:passar 40s linear infinite}
+.esteira img{display:block;height:auto;margin-right:44px;zoom:.6}
+.trilho:hover .esteira{animation-play-state:paused}
+@keyframes passar{to{transform:translateX(-50%)}}
+
+main{display:grid;gap:34px;padding-block:30px 20px}
+h2{margin:0 0 12px;font-size:18px;font-weight:650;font-stretch:108%;letter-spacing:-.01em}
+.grupo{display:grid;gap:12px}
+.card{display:grid;grid-template-columns:40% 1fr;align-items:center;height:100%;min-height:164px;border-radius:14px;background:var(--fundo);transition:background .2s}
+.card:hover{background:#e6ebf2}
+.foto{height:124px;padding-left:14px}
+.foto img{display:block;width:100%;height:100%;object-fit:contain}
+.info{padding:16px 16px 16px 18px}
+.info b{display:block;font-size:19px;font-weight:650;font-stretch:106%;letter-spacing:-.012em;line-height:1.16;text-wrap:balance}
+.info span{display:block;margin-top:5px;font-size:15px;line-height:1.35;color:var(--cinza)}
+.info i{display:flex;align-items:center;gap:6px;margin-top:12px;font-style:normal;font-size:15px;font-weight:650;color:#0b4fae}
+.info svg{width:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.card:hover svg{transform:translateX(4px)}
+
+footer{border-top:1px solid #dde3ec;margin-top:20px;padding-block:14px 26px;font-size:15px}
+footer .c{display:flex;flex-wrap:wrap;gap:0 28px}
+footer a{padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+
+@media(min-width:800px){
+ .topo{padding-block:22px 60px}
+ .abre{grid-template-columns:1fr 440px;align-items:center;gap:60px;margin-top:26px}
+ h1{font-size:clamp(38px,5vw,54px)}.abre p{font-size:19px}.botao{display:inline-flex}.video{width:100%}
+ main{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:44px}
+ main section:last-child{grid-column:span 2}
+ .grupo{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
+ .card{grid-template-columns:1fr;align-items:start}.foto{height:210px;padding:26px 26px 0}.info{padding:20px 24px 24px}
+}
+/* Entrada ao rolar, descendo e subindo */
+.entra>*{transition:opacity .6s ease,transform .6s ease,background .2s}
+.abaixo>*{opacity:0;transform:translateY(22px)}.acima>*{opacity:0;transform:translateY(-22px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.entra>*{opacity:1!important;transform:none!important}.esteira{animation:none}.trilho{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="c">
+  <div class="marca"><img src="img/logo.webp" alt="" width="60" height="60">Elétrica Visual</div>
+  <div class="abre">
+    <div class="entra"><div>
+      <h1>Sua marca explicada em diagramas visuais</h1>
+      <p>Vídeos técnicos de elétrica para um público de 217 mil seguidores.</p>
+      <a class="botao" id="orcamento" href="https://wa.me/5531982430362" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+    </div></div>
+    <div class="entra"><div class="video">
+      <video id="video" muted loop playsinline preload="metadata" aria-label="Animação de uma ligação elétrica sendo montada"></video>
+      <button id="pausa" type="button" aria-label="Pausar ou tocar o vídeo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d=""/></svg></button>
+    </div></div>
+  </div>
+</div></header>
+
+<div class="c entra"><div class="clientes">Marcas que já atendemos<div class="trilho"><div class="esteira" id="clientes"></div></div></div></div>
+
+<main class="c">
+  <section><h2>Série em destaque</h2><div class="grupo" id="serie"></div></section>
+  <section><h2>Produtos parceiros</h2><div class="grupo" id="produtos"></div></section>
+</main>
+
+<footer><div class="c"><a href="mailto:eletricavisual@gmail.com">eletricavisual@gmail.com</a></div></footer>
+
+<script>
+{
+/* ===== EDITE AQUI ===== */
+const MENSAGEM = 'Olá! Vim pelo site da Elétrica Visual e quero um orçamento de vídeo para minha marca.';
+const CLIENTES = [['palmas-luz','Palmas Luz'],['margirius','MarGirius'],['em-eletrica','EM Elétrica'],['dna-mafra','DNA Mafra'],['ddpai','DDPAI'],['rossi','Rossi']];
+const CARDS = {
+  serie: [
+    {titulo:'MarGirius na Prática', texto:'Manuais técnicos explicados em vídeo', acao:'Assistir à série', foto:'p-minicontrolador',
+     link:'https://www.instagram.com/margirius/series/1044933427999502/'}
+  ],
+  produtos: [
+    {titulo:'Bluetti Elite 30 V2', texto:'Estação de energia portátil de 600 W', acao:'Ver produto', foto:'bluetti-elite30',
+     link:'https://br.bluettipower.com/products/elite-30-v2?ref=naviMenu&utm_source=EletricaVisual&utm_medium=instagram&utm_campaign=product_elite-30-v2+sora-130_1a21613cda0312e5'},
+    {titulo:'Câmera veicular DDPAI Z60T', texto:'Três câmeras, com gravação em 4K', acao:'Ver produto', foto:'ddpai-z60t',
+     link:'https://dada.link/W3Mhoq'}
+  ]
+};
+/* ===== FIM DA EDIÇÃO ===== */
+const $ = id => document.getElementById(id);
+$('orcamento').href += '?text=' + encodeURIComponent(MENSAGEM);
+for (const [id, cards] of Object.entries(CARDS)) $(id).innerHTML = cards.map(c =>
+  `<div class="entra"><a class="card" href="${c.link.replace(/&/g,'&amp;')}" target="_blank" rel="noopener"><div class="foto"><img src="img/${c.foto}.webp" alt=""></div>
+   <div class="info"><b>${c.titulo}</b><span>${c.texto}</span><i>${c.acao}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a></div>`).join('');
+// as logos se repetem para o loop não ter emenda
+$('clientes').innerHTML = [0,1,2,3].map(n => CLIENTES.map(([a,nome]) => `<img src="img/mono/${a}.webp" alt="${n ? '' : nome}">`).join('')).join('');
+
+const v = $('video'), icone = $('pausa').querySelector('path');
+const mostra = () => icone.setAttribute('d', v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z');
+v.onplay = v.onpause = mostra; mostra();
+v.poster = 'video/quadro.jpg'; v.src = 'video/quadro.mp4';
+$('pausa').onclick = () => v.paused ? v.play() : v.pause();
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) v.play().catch(() => {});
+
+const olho = new IntersectionObserver(lista => {
+  for (const e of lista) {
+    const c = e.target.classList;
+    if (e.isIntersecting) c.remove('abaixo', 'acima');
+    else if (e.boundingClientRect.top < 0) c.add('acima');
+    else c.add('abaixo');
+  }
+}, {threshold: .08});
+for (const e of document.querySelectorAll('.entra')) olho.observe(e);
+}
+</script>
+</body>
+</html>
