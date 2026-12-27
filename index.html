@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dwg1rtGn00fL3nn+BnMw7Jmk1LEjbnvEm7pvRxAPL24='; style-src https://fonts.googleapis.com 'sha256-21TiWk6Nc6soJ7OrqBVA9thmv9fHjTrLHhjIZGur0Zc='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9TgDCcLI/C95Z16p4GlFriFR9MIqDMDBFFeb/Zw4YhQ='; style-src https://fonts.googleapis.com 'sha256-Tke/sXyacAOlb/ez2Fh/1z1pcYzomBw4URiVbacTq5g='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elétrica Visual</title>
@@ -70,10 +70,11 @@ footer a{display:inline-block;padding:12px 0;text-decoration:underline;text-unde
  .topo{padding-block:22px 60px}
  .abre{grid-template-columns:1fr 440px;align-items:center;gap:60px;margin-top:26px}
  h1{font-size:clamp(38px,5vw,54px)}.abre p{font-size:19px}.botao{display:inline-flex}.video{width:100%}
- main{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:44px}
- main section:last-child{grid-column:span 2}
+ main{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:44px}
+ main section:last-child{grid-column:span 3}
+ main section{display:grid;grid-template-rows:auto 1fr}
  .grupo{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
- .card{grid-template-columns:1fr;align-items:start}.foto{height:210px;padding:26px 26px 0}.info{padding:20px 24px 24px}
+ .card{grid-template-columns:1fr;align-items:start;align-content:start}.foto{height:180px;padding:22px 22px 0}.info{padding:18px 20px 22px}
 }
 /* Entrada ao rolar, descendo e subindo */
 .entra>*{transition:opacity .6s ease,transform .6s ease,background .2s}
@@ -119,6 +120,8 @@ const CARDS = {
   produtos: [
     {titulo:'Bluetti Elite 30 V2', texto:'Estação de energia portátil de 600 W', acao:'Ver produto', foto:'bluetti-elite30',
      link:'https://br.bluettipower.com/products/elite-30-v2?ref=naviMenu&utm_source=EletricaVisual&utm_medium=instagram&utm_campaign=product_elite-30-v2+sora-130_1a21613cda0312e5'},
+    {titulo:'Bluetti Elite 100 V2', texto:'Estação de energia portátil de 1.800 W', acao:'Ver produto', foto:'bluetti-elite100',
+     link:'https://bit.ly/4AtUn1X'},
     {titulo:'Câmera veicular DDPAI Z60T', texto:'Três câmeras, com gravação em 4K', acao:'Ver produto', foto:'ddpai-z60t',
      link:'https://dada.link/W3Mhoq'}
   ]
