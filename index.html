@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9TgDCcLI/C95Z16p4GlFriFR9MIqDMDBFFeb/Zw4YhQ='; style-src https://fonts.googleapis.com 'sha256-Tke/sXyacAOlb/ez2Fh/1z1pcYzomBw4URiVbacTq5g='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3+M3MhS+Y9Tqk7dY76j/SmxYN//w2n2WHlQjvymV4UA='; style-src https://fonts.googleapis.com 'sha256-oeb8EOAitS3EQhIaPEsWK/qFONzB+HoWnwv4Nwy+V6M='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elétrica Visual</title>
@@ -41,10 +41,12 @@ h1{font-size:clamp(34px,9.4vw,40px);font-stretch:112%;font-weight:660;letter-spa
 .video svg{display:block;width:16px;height:16px;fill:#fff}
 
 .clientes{padding:26px 0 6px;text-align:center;color:var(--cinza);font-size:15px}
-.trilho{overflow:hidden;margin-top:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.esteira{display:flex;align-items:center;width:max-content;animation:passar 48s linear infinite}
+.trilho{position:relative;overflow:hidden;margin-top:16px}
+.trilho::before,.trilho::after{content:"";position:absolute;z-index:1;top:0;bottom:0;left:0;width:9%;background:linear-gradient(90deg,#fff,#fff0);pointer-events:none}
+.trilho::after{left:auto;right:0;transform:scaleX(-1)}
+.esteira{display:flex;align-items:center;width:max-content;animation:passar 24s linear infinite}
 .esteira img{display:block;height:auto;margin-right:44px;zoom:.6}
-.trilho:hover .esteira{animation-play-state:paused}
+@media(hover:hover){.trilho:hover .esteira{animation-play-state:paused}}
 @keyframes passar{to{transform:translateX(-50%)}}
 
 main{display:grid;gap:34px;padding-block:30px 20px}
@@ -98,7 +100,7 @@ footer a{display:inline-block;padding:12px 0;text-decoration:underline;text-unde
   </div>
 </div></header>
 
-<div class="c entra"><div class="clientes">Marcas que já atendemos<div class="trilho"><div class="esteira" id="clientes"></div></div></div></div>
+<div class="c"><div class="clientes">Marcas que já atendemos<div class="trilho"><div class="esteira" id="clientes"></div></div></div></div>
 
 <main class="c">
   <section><h2>Série em destaque</h2><div class="grupo" id="serie"></div></section>
@@ -132,8 +134,10 @@ $('orcamento').href += '?text=' + encodeURIComponent(MENSAGEM);
 for (const [id, cards] of Object.entries(CARDS)) $(id).innerHTML = cards.map(c =>
   `<div class="entra"><a class="card" href="${c.link.replace(/&/g,'&amp;')}" target="_blank" rel="noopener"><div class="foto"><img src="img/${c.foto}.webp" alt=""></div>
    <div class="info"><b>${c.titulo}</b><span>${c.texto}</span><i>${c.acao}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></i></div></a></div>`).join('');
-// as logos se repetem para o loop não ter emenda
-$('clientes').innerHTML = [0,1,2,3].map(n => CLIENTES.map(([a,nome]) => `<img src="img/mono/${a}.webp" alt="${n ? '' : nome}">`).join('')).join('');
+// as logos se repetem para o loop não ter emenda; no celular bastam 2 cópias (faixa leve para o iPhone)
+$('clientes').innerHTML = (innerWidth < 800 ? [0,1] : [0,1,2,3]).map(n => CLIENTES.map(([a,nome]) => `<img src="img/mono/${a}.webp" alt="${n ? '' : nome}">`).join('')).join('');
+
+if (innerWidth >= 800) $('clientes').style.animationDuration = '48s';
 
 const v = $('video'), icone = $('pausa').querySelector('path');
 const mostra = () => icone.setAttribute('d', v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z');
